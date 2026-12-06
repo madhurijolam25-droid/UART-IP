@@ -46,7 +46,7 @@ module uart_rx (
                 IDLE: begin
                     sample_count <= 4'd0;
                     bit_index <= 3'd0;
-                    if (rx_sync1 && !rx_sync0)
+                    if (!rx_sync1)
                         state <= START;
                 end
 
