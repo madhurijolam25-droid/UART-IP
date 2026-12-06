@@ -143,4 +143,28 @@ UART RX:
 7. Run lint, simulation, synthesis, timing checks, and ORFS physical design.
 
 **Key takeaway:** UART IP is reusable hardware composed of timing logic, control FSMs, shift registers, counters, interfaces, and verification collateral.
-# UART-IP
+
+## 11. Verilog implementation
+
+The repository includes Verilog RTL for a 50 MHz / 9600 baud 8N1 UART:
+
+- Parameterized TX/RX baud tick generation
+- LSB-first transmitter FSM
+- 16× oversampled receiver with start validation and framing-error reporting
+- Integrated full-duplex top level
+- Loopback testbench for 0x55, 0xA5, and 0x3C
+
+### Run locally
+
+Requirements: Icarus Verilog and optionally Verilator.
+
+```sh
+make test
+make lint
+```
+
+GitHub Actions runs the loopback simulation and Verilator lint on every push and pull request.
+
+### Interface
+
+`tx_start`, `tx_data[7:0]`, `tx`, `tx_busy`, and `tx_done` form the transmit interface. `rx`, `rx_data[7:0]`, `rx_valid`, and `framing_error` form the receive interface.
